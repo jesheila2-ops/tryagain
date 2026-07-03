@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Picnic Date With Me 🌻</title>
+  <link rel="stylesheet" href="twentyfourth.css">
+</head>
+<body>
+
+  <!-- ============================================================
+     PAGE 0 — "YOU GOT A MAIL" INTRO
+     Plain red background, click envelope to go to passcode page
+     ============================================================ -->
+<div class="section active fade-in" id="page-mail">
+  <div class="mail-bg"></div>
+
+<div class="mail-content">
+    <h1 class="mail-title">You got a mail!</h1>
+<div class="mail-envelope-wrap" onclick="openMail()">
+      <!-- decorative hearts -->
+      <svg class="mail-deco mail-deco--h1" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 32 C6 22, 6 10, 15 8 C19 7, 20 12, 20 12 C20 12, 21 7, 25 8 C34 10, 34 22, 20 32 Z" fill="none" stroke="#f3d9d9" stroke-width="2"/>
+      </svg>
+      <svg class="mail-deco mail-deco--h2" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 32 C6 22, 6 10, 15 8 C19 7, 20 12, 20 12 C20 12, 21 7, 25 8 C34 10, 34 22, 20 32 Z" fill="none" stroke="#f3d9d9" stroke-width="2"/>
+      </svg>
+      <svg class="mail-deco mail-deco--tick" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+        <line x1="2" y1="2" x2="8" y2="16" stroke="#f3d9d9" stroke-width="2" stroke-linecap="round"/>
+        <line x1="10" y1="4" x2="14" y2="14" stroke="#f3d9d9" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+
+      <svg class="mail-envelope-svg" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+        <!-- envelope body -->
+        <rect x="6" y="6" width="388" height="268" rx="14" fill="#a41c26"/>
+        <!-- soft inner shading -->
+        <rect x="6" y="6" width="388" height="268" rx="14" fill="url(#envGrad)"/>
+        <defs>
+          <linearGradient id="envGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c0303a" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#7d0f18" stop-opacity="0.35"/>
+          </linearGradient>
+        </defs>
+        <!-- envelope flap -->
+        <path d="M6 20 C6 12, 12 6, 20 6 L380 6 C388 6, 394 12, 394 20 L200 165 Z" fill="#b8232d"/>
+        <path d="M6 20 C6 12, 12 6, 20 6 L380 6 C388 6, 394 12, 394 20 L200 165 Z" fill="none" stroke="#5a0d12" stroke-width="1.5" opacity="0.5"/>
+        <!-- subtle bottom flap lines -->
+        <path d="M8 268 L165 158" fill="none" stroke="#7d0f18" stroke-width="1.5" opacity="0.4"/>
+        <path d="M392 268 L235 158" fill="none" stroke="#7d0f18" stroke-width="1.5" opacity="0.4"/>
+        <!-- wax seal -->
+        <circle cx="200" cy="160" r="38" fill="#d9b25a"/>
+        <circle cx="200" cy="160" r="38" fill="none" stroke="#a9821f" stroke-width="1.5"/>
+        <!-- leaf emblem -->
+        <g fill="#8a6a1f" opacity="0.85">
+          <ellipse cx="200" cy="145" rx="6" ry="14" transform="rotate(0 200 145)"/>
+          <ellipse cx="188" cy="152" rx="5" ry="12" transform="rotate(-35 188 152)"/>
+          <ellipse cx="212" cy="152" rx="5" ry="12" transform="rotate(35 212 152)"/>
+          <ellipse cx="182" cy="165" rx="4" ry="10" transform="rotate(-60 182 165)"/>
+          <ellipse cx="218" cy="165" rx="4" ry="10" transform="rotate(60 218 165)"/>
+        </g>
+        <line x1="200" y1="145" x2="200" y2="180" stroke="#8a6a1f" stroke-width="1.5" opacity="0.7"/>
+      </svg>
+    </div>
+
+    <p class="mail-hint">tap on the envelope to open 💗</p>
+  </div>
+</div>
+
+  <!-- ============================================================
+     PAGE 1 — PASSWORD
+     Background image: bg-password.jpg
+     ============================================================ -->
+<div class="section" id="page-password">
+  <div class="pw-bg"></div>
+  <div class="passcode-ui">
+    <div class="pw-label">Enter a passcode</div>
+  <div class="pw-dots">
+  <div class="dot" id="d0"></div>
+  <div class="dot" id="d1"></div>
+  <div class="dot" id="d2"></div>
+  <div class="dot" id="d3"></div>
+  <div class="dot" id="d4"></div>
+  <div class="dot" id="d5"></div>
+</div>
+    <div class="keypad">
+      <div class="key" data-k="1">1</div>
+      <div class="key" data-k="2">2</div>
+      <div class="key" data-k="3">3</div>
+      <div class="key" data-k="4">4</div>
+      <div class="key" data-k="5">5</div>
+      <div class="key" data-k="6">6</div>
+      <div class="key" data-k="7">7</div>
+      <div class="key" data-k="8">8</div>
+      <div class="key" data-k="9">9</div>
+      <div class="key" data-k="*">*</div>
+      <div class="key" data-k="0">0</div>
+      <div class="key" data-k="#">#</div>
+    </div>
+    <div class="err-msg" id="err-msg"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+       PAGE 1.5 — GREETING
+       ============================================================ -->
+<div class="section" id="page-greeting">
+    <div class="greet-bg"></div>
+
+    <div class="greet-petals" aria-hidden="true">
+      <span class="petal p1">🌸</span>
+      <span class="petal p2">💗</span>
+      <span class="petal p3">🌸</span>
+      <span class="petal p4">🌺</span>
+      <span class="petal p5">💕</span>
+      <span class="petal p6">🌹</span>
+      <span class="petal p7">🌸</span>
+      <span class="petal p8">💗</span>
+      <span class="petal p9">🌸</span>
+      <span class="petal p10">🌹</span>
+    </div>
+
+    <div class="greet-content">
+      <h1 class="greet-title">Happy 2nd Anniversary,<br>
+        My Love!</h1>
+      <p class="greet-sub">tap anywhere to continue</p>
+    </div>
+  </div>
+  <!-- ============================================================
+       PAGE 2 — HUB (PICNIC BASKET)
+       Background image: bg-hub.jpg
+       Hub item images: cassette.png, hub-flowers.png,
+                        hub-envelope.png, hub-camera.png
+       ============================================================ -->
+  <div class="section" id="page-hub">
+    <div class="hub-bg"></div>
+    <div class="hub-overlay"></div>
+
+    <div class="hub-options">
+
+      <div class="hub-item" id="opt-cassette" onclick="showSection('page-song')" title="Our Song ♪">
+        <img src="cassette.png" alt="Our Song">
+        <div class="hub-item-caption">Our Song</div>
+      </div>
+
+      <div class="hub-item" id="opt-flowers" onclick="showSection('page-love')" title="Why I Love You 🌻">
+        <img src="sunflower.png" alt="Why I Love You">
+        <div class="hub-item-caption">Thank You</div>
+      </div>
+
+      <div class="hub-item" id="opt-envelope" onclick="showSection('page-envelope')" title="Letter 💌">
+        <img src="envelopee.png" alt="A Letter For You">
+        <div class="hub-item-caption">A Letter For You</div>
+      </div>
+
+      <div class="hub-item" id="opt-camera" onclick="showSection('page-corkboard')" title="Our Memories 📷">
+        <img src="cameraa.png" alt="Our Memories">
+        <div class="hub-item-caption">Our Memories</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PAGE 3 — SONG -->
+  <div class="section" id="page-song">
+    <div class="song-bg"></div>
+    <div class="song-overlay"></div>
+
+    <div class="song-content">
+
+      <!-- Heading centered at top -->
+      <div class="song-title">Song that reminds me of you ♪</div>
+
+      <div class="song-row">
+
+        <!-- Vinyl record — now inside the row, left of YouTube -->
+        <img src="vinyl.png" alt="vinyl" class="song-vinyl">
+
+        <!-- YouTube embed -->
+        <div class="yt-wrap">
+          <div id="yt-fallback" class="yt-fallback" onclick="openYT()">
+  <img src="https://img.youtube.com/vi/C1nPZNn7FJ4/hqdefault.jpg" alt="" class="yt-thumb">
+  <div class="yt-thumb-overlay"></div>
+  <div class="play-btn">
+    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+  </div>
+  <p>
+    Bawat Daan<br>
+    Ebe Dencel<br>
+    <small>Click to open on YouTube</small>
+  </p>
+</div>
+          <div id="yt-player" style="display:none"></div>
+        </div>
+
+        <!-- Polaroids — scattered to the right -->
+        <div class="polaroid-col">
+          <div class="polaroid polaroid--1">
+           <img src="24l1f.jpg" alt="">
+          </div>
+          <div class="polaroid polaroid--2">
+           <img src="24l2.jpg" alt="">
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <button class="back-btn" onclick="goHub()">← Back</button>
+  </div>
+  <!-- ============================================================
+       PAGE 4 — LOVE REASONS (Flowers / Heart Locket)
+       Background image: bg-love.jpg (grass + picnic blanket)
+       Locket photos: love-pol-1.jpg, love-pol-2.jpg
+       ============================================================ -->
+  <div class="section" id="page-love">
+    <div class="love-bg"></div>
+
+    <div class="love-content">
+
+      <div class="love-locket-row">
+        <div class="love-locket">
+          <div class="locket-chain"></div>
+          <img src="24locket.png" alt="Heart Locket" class="locket-img">
+        </div>
+
+        <!-- Aesthetic note card -->
+        <div class="love-note">
+          <div class="love-note-inner">
+            <p>
+              Thank you for making my days softer, calmer, and happier just by being part of them. Having someone like you feels so rare and precious, and no matter how busy or tiring life gets, talking to you always becomes the best part of my day. I hope you always remember how appreciated and special you are to me. 🤍
+            </p>
+            <div class="love-note-sign">— Forever yours</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <button class="back-btn" onclick="goHub()">← Back</button>
+  </div>
+  <!-- ============================================================
+       PAGE 5a — ENVELOPE (closed)
+       Background image: bg-envelope.jpg
+       ============================================================ -->
+ <div class="section" id="page-envelope">
+  <div class="env-bg"></div>
+  <div class="env-envelope-wrap">
+    <img src="24enve.png" alt="Envelope" class="env-envelope" onclick="openLetter()">
+  </div>
+  <div class="env-hint">Click the envelope to open 💌</div>
+  <button class="back-btn" onclick="goHub()">← Back</button>
+</div>
+  <!-- ============================================================
+       PAGE 5b — LETTER (open / scrollable)
+       Background image: bg-letter.jpg
+       Polaroid images: photo-letter-1.jpg, photo-letter-2.jpg, photo-letter-3.jpg
+       ============================================================ -->
+  <div class="section" id="page-letter">
+  <div class="letter-outer">
+
+    <!-- Scattered background petals -->
+    <div class="letter-petals" aria-hidden="true">
+      <span class="petal p1">🌸</span>
+      <span class="petal p2">🌹</span>
+      <span class="petal p3">🌸</span>
+      <span class="petal p4">🌺</span>
+      <span class="petal p5">🌸</span>
+      <span class="petal p6">🌹</span>
+      <span class="petal p7">🌸</span>
+      <span class="petal p8">🌺</span>
+      <span class="petal p9">🌸</span>
+      <span class="petal p10">🌹</span>
+    </div>
+
+    <div class="letter-scroll">
+      <div class="letter-card">
+
+        <!-- Floral corners (SVG) -->
+        <svg class="letter-corner letter-corner--tl" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <g opacity="0.55">
+            <circle cx="10" cy="10" r="6" fill="#c0392b"/>
+            <circle cx="22" cy="8"  r="4" fill="#e74c3c"/>
+            <circle cx="8"  cy="22" r="4" fill="#e74c3c"/>
+            <circle cx="30" cy="14" r="3" fill="#922b21"/>
+            <circle cx="14" cy="30" r="3" fill="#922b21"/>
+            <ellipse cx="18" cy="18" rx="5" ry="3" fill="#f1948a" transform="rotate(-45 18 18)"/>
+            <line x1="6" y1="6" x2="36" y2="36" stroke="#7b241c" stroke-width="1" opacity="0.4"/>
+            <circle cx="36" cy="36" r="2" fill="#c0392b"/>
+            <!-- leaves -->
+            <ellipse cx="24" cy="6"  rx="6" ry="2.5" fill="#1e8449" transform="rotate(-30 24 6)"  opacity="0.7"/>
+            <ellipse cx="6"  cy="24" rx="6" ry="2.5" fill="#1e8449" transform="rotate(-60 6 24)"   opacity="0.7"/>
+          </g>
+        </svg>
+
+        <svg class="letter-corner letter-corner--tr" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <g opacity="0.55">
+            <circle cx="70" cy="10" r="6" fill="#c0392b"/>
+            <circle cx="58" cy="8"  r="4" fill="#e74c3c"/>
+            <circle cx="72" cy="22" r="4" fill="#e74c3c"/>
+            <circle cx="50" cy="14" r="3" fill="#922b21"/>
+            <circle cx="66" cy="30" r="3" fill="#922b21"/>
+            <ellipse cx="62" cy="18" rx="5" ry="3" fill="#f1948a" transform="rotate(45 62 18)"/>
+            <line x1="74" y1="6" x2="44" y2="36" stroke="#7b241c" stroke-width="1" opacity="0.4"/>
+            <circle cx="44" cy="36" r="2" fill="#c0392b"/>
+            <ellipse cx="56" cy="6"  rx="6" ry="2.5" fill="#1e8449" transform="rotate(30 56 6)"   opacity="0.7"/>
+            <ellipse cx="74" cy="24" rx="6" ry="2.5" fill="#1e8449" transform="rotate(60 74 24)"  opacity="0.7"/>
+          </g>
+        </svg>
+
+        <svg class="letter-corner letter-corner--bl" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <g opacity="0.55">
+            <circle cx="10" cy="70" r="6" fill="#c0392b"/>
+            <circle cx="22" cy="72" r="4" fill="#e74c3c"/>
+            <circle cx="8"  cy="58" r="4" fill="#e74c3c"/>
+            <circle cx="30" cy="66" r="3" fill="#922b21"/>
+            <circle cx="14" cy="50" r="3" fill="#922b21"/>
+            <ellipse cx="18" cy="62" rx="5" ry="3" fill="#f1948a" transform="rotate(45 18 62)"/>
+            <line x1="6" y1="74" x2="36" y2="44" stroke="#7b241c" stroke-width="1" opacity="0.4"/>
+            <circle cx="36" cy="44" r="2" fill="#c0392b"/>
+            <ellipse cx="24" cy="74" rx="6" ry="2.5" fill="#1e8449" transform="rotate(30 24 74)"  opacity="0.7"/>
+            <ellipse cx="6"  cy="56" rx="6" ry="2.5" fill="#1e8449" transform="rotate(60 6 56)"   opacity="0.7"/>
+          </g>
+        </svg>
+
+        <svg class="letter-corner letter-corner--br" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <g opacity="0.55">
+            <circle cx="70" cy="70" r="6" fill="#c0392b"/>
+            <circle cx="58" cy="72" r="4" fill="#e74c3c"/>
+            <circle cx="72" cy="58" r="4" fill="#e74c3c"/>
+            <circle cx="50" cy="66" r="3" fill="#922b21"/>
+            <circle cx="66" cy="50" r="3" fill="#922b21"/>
+            <ellipse cx="62" cy="62" rx="5" ry="3" fill="#f1948a" transform="rotate(-45 62 62)"/>
+            <line x1="74" y1="74" x2="44" y2="44" stroke="#7b241c" stroke-width="1" opacity="0.4"/>
+            <circle cx="44" cy="44" r="2" fill="#c0392b"/>
+            <ellipse cx="56" cy="74" rx="6" ry="2.5" fill="#1e8449" transform="rotate(-30 56 74)" opacity="0.7"/>
+            <ellipse cx="74" cy="56" rx="6" ry="2.5" fill="#1e8449" transform="rotate(-60 74 56)" opacity="0.7"/>
+          </g>
+        </svg>
+
+        <h1>Happy 2nd Anniversary, My Love 💌</h1>
+        <p>
+          Buti na lang talaga nag-reply ka sa story mo ng simpleng "Congratulations" two years ago. Hindi ko akalaing doon magsisimula ang kwento nating dalawa. Ngayon, ikaw na ang taong mahal na mahal ko.
+        </p>
+        <p>
+          Ang sarap balikan ng mga unang araw natin. Binibiro mo lang ako noon, tapos sinasakyan ko lang lahat ng kalokohan mo kaya siguro nahulog ka din. HAHA. Tapos dumating sa point na tinatanong mo na ako kung paano ba manligaw sa isang LDR. Ang cute lang isipin ngayon.
+        </p>
+        <p>
+          Hanggang sa dumating ang araw na ibinigay ni Lord ang sign na matagal kong hinihiling—ang lalaking handa kong ipaglaban, mamahalin nang buong puso, at huling pagkakatiwalaan. July 3 will always be a very special day for me, dahil iyon ang araw na pinili kitang papasukin sa buhay namin ni Aki. At araw-araw, pinapatunayan mong tama ang naging desisyon ko at wala akong pagsisisihan.
+        </p>
+        <p>
+          Maraming salamat sa lahat ng ginagawa mo para sa relasyon natin at para kay Aki. Hindi mo lang kami tinanggap, minahal mo kami. Nakikita ko kung gaano kabuti ang puso mo, at alam kong mamahalin mo si Aki na parang sarili mong anak. Habambuhay kong ipagpapasalamat kay Lord na ipinadala ka Niya sa buhay naming mag-ina.
+        </p>
+        <p>
+          Love, nagsisimula pa lang tayo. Marami pa tayong pagsubok na haharapin, pero basta magkasama tayo at si God ang laging nasa gitna ng relasyon natin, alam kong kakayanin natin ang lahat. Miss na miss na miss kita araw-araw. Pero lahat ng hirap, lungkot, at distansya, kaya kong tiisin dahil alam kong may magandang bukas na naghihintay sa atin.
+        </p>
+        <p>
+          Six months na lang, finally makakasama na rin kita. Babawi tayo sa lahat ng panahong hindi tayo magkasama. Sana totoo nga ang lagi mong sinasabi na pag-uwi mo ay magpapakasal na tayo. Hehe. Kasi kung mangyayari man iyon, ako ang magiging pinakamaswerteng babae at pinakamasayang babae sa mundo.
+        </p>
+        <p>
+          I promise to love you, support you, pray for you, and choose you every single day. Gagawin ko ang lahat para sa'yo, para kay Aki, at para sa future family natin. No words can ever explain how much I love you. Thank you for loving me, for loving my son, and for choosing us every single day.
+        </p>
+        <p>
+          Happy 2nd Anniversary, my love. Here's to forever, to answered prayers, to God's perfect timing, and to a lifetime with you. I love you endlessly. Sending you the biggest hugs and sweetest kisses.
+        </p>
+        <div class="letter-sign">Forever and always,<br>
+<br>Your Love</div>
+      </div>
+
+      <div class="pol-row">
+        <div class="pol-letter"><img src="24l1f.jpg" alt=""></div>
+        <div class="pol-letter"><img src="24l2.jpg" alt=""></div>
+        <div class="pol-letter"><img src="24l3.jpg" alt=""></div>
+      </div>
+    </div>
+  </div>
+  <button class="back-btn" onclick="goHub()">← Back</button>
+</div>
+<!-- ============================================================
+       PAGE 6 — CORKBOARD / MEMORIES
+       ============================================================ -->
+  <div class="section" id="page-corkboard">
+    <div class="cork-bg"></div>
+    <img src="24cork.png" alt="Corkboard" class="cork-board-img">
+    <div class="cork-overlay"></div>
+    <div class="cork-content">
+      <h2 class="cork-heading">Our Memories 📷</h2>
+    </div>
+    <button class="back-btn" onclick="goHub()">← Back</button>
+  </div>
+
+  <audio id="bg-music" loop>
+  <source src="bawatdaan.mp3" type="audio/mpeg">
+</audio>
+
+  <script src="twentyfourth.js"></script>
+</body>
+</html>
